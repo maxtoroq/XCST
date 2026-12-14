@@ -819,11 +819,18 @@
       <variable name='args' value='select(el, code + "arguments", code).ToArray()'/>
       <variable name='inits' value='select(el, code + "initializer", code).ToArray()'/>
       <variable name='collectionInits' value='select(el, code + "collection-initializer", code).ToArray()'/>
+      <variable name='anonymous' value='(bool?)el.Attribute("anonymous") ?? false'/>
+      <variable name='requireParens' value='fn_empty(args)
+         &amp;&amp; fn_empty(inits)
+         &amp;&amp; fn_empty(collectionInits)
+         &amp;&amp; !anonymous'/>
 
       <text>new </text>
-      <if test='args.Length > 0'>
+      <if test='args.Length > 0 || requireParens'>
          <text>(</text>
-         <apply-templates value='args[0].Parent'/>
+         <if test='args.Length > 0'>
+            <apply-templates value='args[0].Parent'/>
+         </if>
          <text>)</text>
       </if>
       <choose>
@@ -833,7 +840,7 @@
          <when test='collectionInits.Length > 0'>
             <apply-templates value='collectionInits[0].Parent'/>
          </when>
-         <when test='fn_empty(args)'>
+         <when test='anonymous'>
             <call-template name='cs:open-brace'/>
             <text> </text>
             <call-template name='cs:close-brace'/>

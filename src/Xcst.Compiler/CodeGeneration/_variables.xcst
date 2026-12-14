@@ -501,7 +501,7 @@
                                        src_original_member(originalMeta)
                                        : null'/>
                                  <code:variable name='{src_contextual_variable}'>
-                                    <code:new-object>
+                                    <code:new-object anonymous='true'>
                                        <code:initializer>
                                           <if test='originalRef != null'>
                                              <code:member-initializer name='original'>
