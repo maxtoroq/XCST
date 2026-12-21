@@ -315,7 +315,7 @@
    <xs:element name="field-reference" substitutionGroup="code:_expression">
       <xs:complexType>
          <xs:sequence>
-            <xs:element ref="code:_member-binding"/>
+            <xs:element minOccurs="0" ref="code:_member-binding"/>
          </xs:sequence>
          <xs:attribute name="name" use="required"/>
          <xs:attribute name="verbatim" type="code:_boolean"/>
@@ -639,7 +639,7 @@
    <xs:element name="property-reference" substitutionGroup="code:_expression">
       <xs:complexType>
          <xs:sequence>
-            <xs:element ref="code:_member-binding"/>
+            <xs:element minOccurs="0" ref="code:_member-binding"/>
          </xs:sequence>
          <xs:attribute name="name" use="required"/>
          <xs:attribute name="verbatim" type="code:_boolean"/>

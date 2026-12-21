@@ -448,8 +448,10 @@
    </template>
 
    <template match='XElement el &amp;&amp; el.Name == code + "field-reference"' mode='cs:source'>
-      <apply-templates value='select(el, code).First()'/>
-      <text>.</text>
+      <if test='select(el, code).FirstOrDefault() is { } first'>
+         <apply-templates value='first'/>
+         <text>.</text>
+      </if>
       <call-template name='cs:verbatim'>
          <with-param name='el' value='el'/>
       </call-template>
@@ -970,8 +972,10 @@
    </template>
 
    <template match='XElement el &amp;&amp; el.Name == code + "property-reference"' mode='cs:source'>
-      <apply-templates value='select(el, code).First()'/>
-      <text>.</text>
+      <if test='select(el, code).FirstOrDefault() is { } first'>
+         <apply-templates value='first'/>
+         <text>.</text>
+      </if>
       <call-template name='cs:verbatim'>
          <with-param name='el' value='el'/>
       </call-template>

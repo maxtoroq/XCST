@@ -477,9 +477,13 @@
    </template>
 
    <template match='XElement el &amp;&amp; el.Name == code + "field-reference"' mode='vb:source'>
-      <apply-templates value='select(el, code).First()'/>
-      <text>.</text>
-      <value-of value='el.Attribute("name")!.Value'/>
+      <if test='select(el, code).FirstOrDefault() is { } first'>
+         <apply-templates value='first'/>
+         <text>.</text>
+      </if>
+      <call-template name='vb:escaped-name'>
+         <with-param name='el' value='el'/>
+      </call-template>
    </template>
 
    <template match='XElement el &amp;&amp; el.Name == code + "finally"' mode='vb:source'>
@@ -979,9 +983,13 @@
    </template>
 
    <template match='XElement el &amp;&amp; el.Name == code + "property-reference"' mode='vb:source'>
-      <apply-templates value='select(el, code).First()'/>
-      <text>.</text>
-      <value-of value='el.Attribute("name")!.Value'/>
+      <if test='select(el, code).FirstOrDefault() is { } first'>
+         <apply-templates value='first'/>
+         <text>.</text>
+      </if>
+      <call-template name='vb:escaped-name'>
+         <with-param name='el' value='el'/>
+      </call-template>
    </template>
 
    <template match='XElement el &amp;&amp; el.Name == code + "region"' mode='vb:source'>

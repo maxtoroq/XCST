@@ -491,7 +491,9 @@
                <ref name="_boolean"/>
             </attribute>
          </optional>
-         <ref name="_member-binding"/>
+         <optional>
+            <ref name="_member-binding"/>
+         </optional>
       </element>
    </define>
 
@@ -922,7 +924,9 @@
                <ref name="_boolean"/>
             </attribute>
          </optional>
-         <ref name="_member-binding"/>
+         <optional>
+            <ref name="_member-binding"/>
+         </optional>
       </element>
    </define>
 
