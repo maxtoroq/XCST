@@ -15,10 +15,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 
 namespace Xcst.Compiler;
+
+using static XcstCompilerPackage;
 
 partial class CSharpSerializer {
 
@@ -61,6 +64,35 @@ partial class CSharpSerializer {
       }
 
       return node.Document?.BaseUri ?? node.BaseUri;
+   }
+
+   static string
+   EscapeQuotes(string text, bool verbatim) =>
+      text.Replace("\"", $"{(verbatim ? "\"" : "\\")}\"");
+
+   static string
+   EscapeQuotesInterpolated(XElement codeString, string text, bool verbatim) {
+
+      var quotes = (codeString.Attribute("quotes-to-escape") is { } quotesAttr) ?
+         fn_tokenize(quotesAttr.Value)
+            .Select(p => xs_integer(p))
+            .ToArray()
+         : (ParseValueTemplate(text, out var arr)) ? arr
+         : Array.Empty<int>();
+
+      if (fn_empty(quotes)) {
+         return text;
+      }
+
+      var sb = new StringBuilder(text, text.Length + quotes.Length);
+
+      for (var i = 0; i < quotes.Length; i++) {
+         var quoteIndex = quotes[i] + i;
+         var escapeChar = (verbatim) ? '"' : '\\';
+         sb.Insert(quoteIndex, escapeChar);
+      }
+
+      return sb.ToString();
    }
 
    static bool
@@ -141,7 +173,7 @@ partial class CSharpSerializer {
                         break;
 
                      case ParsingMode.InterpolatedVerbatimString:
-                        if (nextChar() == '"') {
+                        if (nextChar() == currentChar) {
                            i++;
                         } else {
                            modes.Pop();
@@ -172,7 +204,7 @@ partial class CSharpSerializer {
          } else if (currentMode is ParsingMode.VerbatimString) {
 
             if (currentChar == '"') {
-               if (nextChar() == '"') {
+               if (nextChar() == currentChar) {
                   i++;
                } else {
                   modes.Pop();
@@ -202,7 +234,9 @@ partial class CSharpSerializer {
          i++;
       }
 
-      quotesToEscape = quotes.ToArray();
+      quotesToEscape = (quotes.Count > 0) ?
+         quotes.ToArray()
+         : Array.Empty<int>();
 
       return modes.Count == 1;
    }

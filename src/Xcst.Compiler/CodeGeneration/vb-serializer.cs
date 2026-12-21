@@ -15,10 +15,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
 namespace Xcst.Compiler;
+
+using static XcstCompilerPackage;
 
 partial class VisualBasicSerializer {
 
@@ -61,6 +65,48 @@ partial class VisualBasicSerializer {
       }
 
       return node.Document?.BaseUri ?? node.BaseUri;
+   }
+
+   const string
+   _escapeQuotesPattern = "([\"“”])";
+
+   const string
+   _escapeQuotesReplacement = "$1$1";
+
+   static string
+   EscapeQuotes(string text) =>
+#if NET7_0_OR_GREATER
+      EscapeQuotesRegex().Replace(text, _escapeQuotesReplacement);
+
+   [GeneratedRegex(_escapeQuotesPattern)]
+   private static partial Regex
+   EscapeQuotesRegex();
+#else
+      Regex.Replace(text, _escapeQuotesPattern, _escapeQuotesReplacement);
+#endif
+
+   static string
+   EscapeQuotesInterpolated(XElement codeString, string text) {
+
+      var quotes = (codeString.Attribute("quotes-to-escape") is { } quotesAttr) ?
+         fn_tokenize(quotesAttr.Value)
+            .Select(p => xs_integer(p))
+            .ToArray()
+         : (ParseValueTemplate(text, out var arr)) ? arr
+         : Array.Empty<int>();
+
+      if (fn_empty(quotes)) {
+         return text;
+      }
+
+      var sb = new StringBuilder(text, text.Length + quotes.Length);
+
+      for (var i = 0; i < quotes.Length; i++) {
+         var q = quotes[i];
+         sb.Insert(q + i, text[q]);
+      }
+
+      return sb.ToString();
    }
 
    static bool
@@ -115,6 +161,14 @@ partial class VisualBasicSerializer {
                   }
                   break;
 
+               case '“' or '”':
+                  switch (currentMode) {
+                     case ParsingMode.Text:
+                        quotes.Add(i);
+                        break;
+                  }
+                  break;
+
                case '"':
                   switch (currentMode) {
                      case ParsingMode.Text:
@@ -122,7 +176,7 @@ partial class VisualBasicSerializer {
                         break;
 
                      case ParsingMode.InterpolatedString:
-                        if (nextChar() == '"') {
+                        if (nextChar() == currentChar) {
                            i++;
                         } else {
                            modes.Pop();
@@ -147,7 +201,9 @@ partial class VisualBasicSerializer {
          i++;
       }
 
-      quotesToEscape = quotes.ToArray();
+      quotesToEscape = (quotes.Count > 0) ?
+         quotes.ToArray()
+         : Array.Empty<int>();
 
       return modes.Count == 1;
    }

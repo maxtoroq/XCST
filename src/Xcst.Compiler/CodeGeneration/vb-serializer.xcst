@@ -1071,34 +1071,8 @@
             </apply-templates>
          </when>
          <when test='literal || text.Length == 0' value='text'/>
-         <when test='interpolated'>
-            <variable name='quotes' value='(el.Attribute("quotes-to-escape") is { } quotesAttr) ?
-               fn_tokenize(quotesAttr.Value)
-                  .Select(p => xs_integer(p))
-                  .ToArray()
-               : (ParseValueTemplate(text, out var arr)) ? arr
-               : System.Array.Empty&lt;int>()'/>
-            <variable name='parts' as='string[]'>
-               <choose>
-                  <when test='fn_empty(quotes)' value='text'/>
-                  <otherwise>
-                     <variable name='i' value='-1'/>
-                     <for-each name='q' in='quotes'>
-                        <void value='i++'/>
-                        <variable name='start' value='
-                           (i == 0) ? 0 : quotes[i - 1] + 1'/>
-                        <variable name='length' value='q - start + 1'/>
-                        <object value='text.Substring(start, length)'/>
-                     </for-each>
-                     <object value='
-                        (quotes[quotes.Length - 1] == text.Length) ? ""
-                           : text.Substring(quotes[quotes.Length - 1] + 1)'/>
-                  </otherwise>
-               </choose>
-            </variable>
-            <value-of value='string.Join("\"", parts)'/>
-         </when>
-         <otherwise value='text.Replace("\"", "\"\"")'/>
+         <when test='interpolated' value='EscapeQuotesInterpolated(el, text)'/>
+         <otherwise value='EscapeQuotes(text)'/>
       </choose>
       <text>"</text>
    </template>
@@ -1108,7 +1082,7 @@
 
       <choose>
          <when test='literal' value='tx.Value'/>
-         <otherwise value='tx.Value.Replace("\"", "\"\"")'/>
+         <otherwise value='EscapeQuotes(tx.Value)'/>
       </choose>
    </template>
 
