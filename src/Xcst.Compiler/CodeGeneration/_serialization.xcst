@@ -36,7 +36,7 @@
       { "include-content-type", "IncludeContentType" },
       */
       { "indent", "Indent" },
-      { "indent-spaces", "IndentSpaces" },
+      { "indent-unit", "IndentUnit" },
       { "item-separator", "ItemSeparator" },
       { "media-type", "MediaType" },
       { "method", "Method" },
@@ -312,7 +312,7 @@
       <choose>
          <when test='attr.Parent!.Name == c + "output"'>
             <code:string verbatim='true'>
-               <value-of value='attr.Value'/>
+               <value-of value='fn_string(attr)'/>
             </code:string>
          </when>
          <otherwise>
@@ -352,11 +352,20 @@
    </template>
    -->
 
-   <template match='XAttribute attr &amp;&amp; attr.Name == "indent-spaces"' mode='src:output-parameter'>
-      <call-template name='src:integer'>
-         <with-param name='val' value='xcst_integer(attr, attr.Parent!.Name != c + "output")'/>
-         <with-param name='avt' value='attr'/>
-      </call-template>
+   <template match='XAttribute attr &amp;&amp; attr.Name == "indent-unit"' mode='src:output-parameter'>
+      <choose>
+         <when test='attr.Parent!.Name == c + "output"'>
+            <code:string verbatim='true'>
+               <attribute name='xml:space'>preserve</attribute>
+               <value-of value='fn_string(attr)'/>
+            </code:string>
+         </when>
+         <otherwise>
+            <call-template name='src:expand-attribute'>
+               <with-param name='attr' value='attr'/>
+            </call-template>
+         </otherwise>
+      </choose>
    </template>
 
    <template match='XAttribute attr &amp;&amp; attr.Name == "item-separator"' mode='src:output-parameter'>

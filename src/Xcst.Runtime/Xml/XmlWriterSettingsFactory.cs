@@ -77,20 +77,20 @@ static class XmlWriterSettingsFactory {
          ConformanceLevel = ConformanceLevel.Auto
       };
 
-      if (parameters.Method != null
-         && parameters.Method != OutputParameters.Methods.Xml) {
+      if (parameters.Method is { } method
+         && method != OutputParameters.Methods.Xml) {
 
-         if (parameters.Method == OutputParameters.Methods.Html) {
+         if (method == OutputParameters.Methods.Html) {
             _setOutputMethod.Invoke(settings, XmlOutputMethod.Html);
 
-         } else if (parameters.Method == OutputParameters.Methods.Text) {
+         } else if (method == OutputParameters.Methods.Text) {
             _setOutputMethod.Invoke(settings, XmlOutputMethod.Text);
          }
       }
 
-      if (parameters.CdataSectionElements?.Count > 0) {
+      if (parameters.CdataSectionElements is { Count: > 0 } cdataSecEls) {
 
-         var names = parameters.CdataSectionElements
+         var names = cdataSecEls
             .Select(qn => new XmlQualifiedName(qn.LocalName, qn.NamespaceName))
             .ToList();
 
@@ -101,50 +101,47 @@ static class XmlWriterSettingsFactory {
 #endif
       }
 
-      if (parameters.DoctypePublic != null) {
-         _setDocTypePublic.Invoke(settings, parameters.DoctypePublic);
+      if (parameters.DoctypePublic is { } doctPub) {
+         _setDocTypePublic.Invoke(settings, doctPub);
       }
 
-      if (parameters.DoctypeSystem != null) {
-         _setDocTypeSystem.Invoke(settings, parameters.DoctypeSystem);
+      if (parameters.DoctypeSystem is { } doctSys) {
+         _setDocTypeSystem.Invoke(settings, doctSys);
       }
 
-      if (parameters.EscapeUriAttributes != null) {
-         settings.DoNotEscapeUriAttributes = !parameters.EscapeUriAttributes.Value;
+      if (parameters.EscapeUriAttributes is { } escapeUriAttrs) {
+         settings.DoNotEscapeUriAttributes = !escapeUriAttrs;
       }
 
-      if (parameters.Encoding != null) {
-         settings.Encoding = parameters.Encoding;
+      if (parameters.Encoding is { } encoding) {
+         settings.Encoding = encoding;
       }
 
-      if (parameters.Indent != null) {
-         settings.Indent = parameters.Indent.Value;
+      if (parameters.Indent is { } indent) {
+         settings.Indent = indent;
       }
 
-      if (parameters.IndentSpaces != null) {
-         settings.IndentChars = new string(' ', parameters.IndentSpaces.Value);
+      if (parameters.IndentUnit is { } indentUnit) {
+         settings.IndentChars = indentUnit;
       }
 
-      if (parameters.MediaType != null) {
-         _setMediaType.Invoke(settings, parameters.MediaType);
+      if (parameters.MediaType is { } mediaType) {
+         _setMediaType.Invoke(settings, mediaType);
       }
 
-      if (parameters.OmitXmlDeclaration != null) {
-         settings.OmitXmlDeclaration = parameters.OmitXmlDeclaration.Value;
+      if (parameters.OmitXmlDeclaration is { } omitXmlDecl) {
+         settings.OmitXmlDeclaration = omitXmlDecl;
       }
 
-      var enc = settings.Encoding;
+      if (parameters.ByteOrderMark == false) {
 
-      if (parameters.ByteOrderMark != null
-         && !parameters.ByteOrderMark.Value) {
-
-         if (enc is UTF8Encoding) {
+         if (settings.Encoding is UTF8Encoding) {
             settings.Encoding = new UTF8Encoding(false);
          }
       }
 
-      if (parameters.SkipCharacterCheck != null) {
-         settings.CheckCharacters = !parameters.SkipCharacterCheck.Value;
+      if (parameters.SkipCharacterCheck is { } skipCharCheck) {
+         settings.CheckCharacters = !skipCharCheck;
       }
 
       return settings;

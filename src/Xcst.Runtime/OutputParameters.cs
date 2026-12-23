@@ -115,10 +115,10 @@ public class OutputParameters {
       set => _parameters[StandardParameters.Indent] = value;
    }
 
-   public int?
-   IndentSpaces {
-      get => (int?)this[StandardParameters.IndentSpaces];
-      set => _parameters[StandardParameters.IndentSpaces] = value;
+   public string?
+   IndentUnit {
+      get => (string?)this[StandardParameters.IndentUnit];
+      set => _parameters[StandardParameters.IndentUnit] = value;
    }
 
    public string?
@@ -259,7 +259,7 @@ public class OutputParameters {
       Indent = "indent";
 
       public static readonly XName
-      IndentSpaces = "indent-spaces";
+      IndentUnit = "indent-unit";
 
       public static readonly XName
       ItemSeparator = "item-separator";
@@ -303,7 +303,7 @@ public class OutputParameters {
             "include-content-type" => IncludeContentType,
             */
             "indent" => Indent,
-            "indent-spaces" => IndentSpaces,
+            "indent-unit" => IndentUnit,
             "item-separator" => ItemSeparator,
             "media-type" => MediaType,
             "method" => Method,

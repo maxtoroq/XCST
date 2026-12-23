@@ -2,7 +2,7 @@
 <c:module version='1.0' language='C#' xmlns:c='http://maxtoroq.github.io/XCST'>
 
    <c:template name='foo'>
-      <c:serialize indent-spaces='{2}'>
+      <c:serialize indent-unit='{" "}'>
          <foo>foo</foo>
       </c:serialize>
    </c:template>

@@ -763,9 +763,9 @@
                <xs:documentation>Specifies whether to indent the output.</xs:documentation>
             </xs:annotation>
          </xs:attribute>
-         <xs:attribute name="indent-spaces" type="c:integer">
+         <xs:attribute name="indent-unit" type="c:string">
             <xs:annotation>
-               <xs:documentation>The number of spaces to use for indenting.</xs:documentation>
+               <xs:documentation>The sequence of characters used as a single level of indentation.</xs:documentation>
             </xs:annotation>
          </xs:attribute>
          <xs:attribute name="item-separator" type="c:string">
@@ -1857,13 +1857,10 @@
             <xs:union memberTypes="c:boolean c:avt-expr"/>
          </xs:simpleType>
       </xs:attribute>
-      <xs:attribute name="indent-spaces">
+      <xs:attribute name="indent-unit" type="c:avt">
          <xs:annotation>
-            <xs:documentation>The number of spaces to use for indenting. Attribute value template (integer).</xs:documentation>
+            <xs:documentation>The sequence of characters used as a single level of indentation.</xs:documentation>
          </xs:annotation>
-         <xs:simpleType>
-            <xs:union memberTypes="c:integer c:avt-expr"/>
-         </xs:simpleType>
       </xs:attribute>
       <xs:attribute name="item-separator" type="c:avt">
          <xs:annotation>

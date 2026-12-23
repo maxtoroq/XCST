@@ -801,9 +801,9 @@
                   <ann:documentation>Specifies whether to indent the output.</ann:documentation>
                   <ref name="boolean"/>
                </attribute>
-               <attribute name="indent-spaces">
-                  <ann:documentation>The number of spaces to use for indenting.</ann:documentation>
-                  <ref name="integer"/>
+               <attribute name="indent-unit">
+                  <ann:documentation>The sequence of characters used as a single level of indentation.</ann:documentation>
+                  <ref name="string"/>
                </attribute>
                <attribute name="item-separator">
                   <ann:documentation>A string to intersperse between items.</ann:documentation>
@@ -1903,12 +1903,9 @@
                   <ref name="avt-expr"/>
                </choice>
             </attribute>
-            <attribute name="indent-spaces">
-               <ann:documentation>The number of spaces to use for indenting.</ann:documentation>
-               <choice>
-                  <ref name="integer"/>
-                  <ref name="avt-expr"/>
-               </choice>
+            <attribute name="indent-unit">
+               <ann:documentation>The sequence of characters used as a single level of indentation.</ann:documentation>
+               <ref name="avt"/>
             </attribute>
             <attribute name="item-separator">
                <ann:documentation>A string to intersperse between items.</ann:documentation>
