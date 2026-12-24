@@ -38,6 +38,7 @@
       { "indent", "Indent" },
       { "indent-unit", "IndentUnit" },
       { "item-separator", "ItemSeparator" },
+      { "line-ending", "LineEnding" },
       { "media-type", "MediaType" },
       { "method", "Method" },
       { "omit-xml-declaration", "OmitXmlDeclaration" },
@@ -352,7 +353,9 @@
    </template>
    -->
 
-   <template match='XAttribute attr &amp;&amp; attr.Name == "indent-unit"' mode='src:output-parameter'>
+   <template match='XAttribute attr
+         &amp;&amp; attr.Name.Namespace == XNamespace.None
+         &amp;&amp; attr.Name.LocalName is "indent-unit" or "line-ending"' mode='src:output-parameter'>
       <choose>
          <when test='attr.Parent!.Name == c + "output"'>
             <code:string verbatim='true'>

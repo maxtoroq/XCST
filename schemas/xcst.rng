@@ -809,6 +809,10 @@
                   <ann:documentation>A string to intersperse between items.</ann:documentation>
                   <ref name="string"/>
                </attribute>
+               <attribute name="line-ending">
+                  <ann:documentation>The character or characters used to separate lines of output.</ann:documentation>
+                  <ref name="string"/>
+               </attribute>
                <attribute name="media-type">
                   <ann:documentation>The media type (MIME content type) of the output, to include in a meta element in the head of HTML documents.</ann:documentation>
                   <ref name="string"/>
@@ -1909,6 +1913,10 @@
             </attribute>
             <attribute name="item-separator">
                <ann:documentation>A string to intersperse between items.</ann:documentation>
+               <ref name="avt"/>
+            </attribute>
+            <attribute name="line-ending">
+               <ann:documentation>The character or characters used to separate lines of output.</ann:documentation>
                <ref name="avt"/>
             </attribute>
             <attribute name="media-type">

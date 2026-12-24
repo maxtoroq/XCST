@@ -773,6 +773,11 @@
                <xs:documentation>A string to intersperse between items.</xs:documentation>
             </xs:annotation>
          </xs:attribute>
+         <xs:attribute name="line-ending" type="c:string">
+            <xs:annotation>
+               <xs:documentation>The character or characters used to separate lines of output.</xs:documentation>
+            </xs:annotation>
+         </xs:attribute>
          <xs:attribute name="media-type" type="c:string">
             <xs:annotation>
                <xs:documentation>The media type (MIME content type) of the output, to include in a meta element in the head of HTML documents.</xs:documentation>
@@ -1865,6 +1870,11 @@
       <xs:attribute name="item-separator" type="c:avt">
          <xs:annotation>
             <xs:documentation>A string to intersperse between items.</xs:documentation>
+         </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="line-ending" type="c:avt">
+         <xs:annotation>
+            <xs:documentation>The character or characters used to separate lines of output.</xs:documentation>
          </xs:annotation>
       </xs:attribute>
       <xs:attribute name="media-type" type="c:avt">

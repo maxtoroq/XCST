@@ -128,6 +128,12 @@ public class OutputParameters {
    }
 
    public string?
+   LineEnding {
+      get => (string?)this[StandardParameters.LineEnding];
+      set => _parameters[StandardParameters.LineEnding] = value;
+   }
+
+   public string?
    MediaType {
       get => (string?)this[StandardParameters.MediaType];
       set => _parameters[StandardParameters.MediaType] = value;
@@ -265,6 +271,9 @@ public class OutputParameters {
       ItemSeparator = "item-separator";
 
       public static readonly XName
+      LineEnding = "line-ending";
+
+      public static readonly XName
       MediaType = "media-type";
 
       public static readonly XName
@@ -305,6 +314,7 @@ public class OutputParameters {
             "indent" => Indent,
             "indent-unit" => IndentUnit,
             "item-separator" => ItemSeparator,
+            "line-ending" => LineEnding,
             "media-type" => MediaType,
             "method" => Method,
             "omit-xml-declaration" => OmitXmlDeclaration,

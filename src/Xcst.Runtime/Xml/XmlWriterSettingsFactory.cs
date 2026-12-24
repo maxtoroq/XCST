@@ -125,6 +125,10 @@ static class XmlWriterSettingsFactory {
          settings.IndentChars = indentUnit;
       }
 
+      if (parameters.LineEnding is { } lineEnding) {
+         settings.NewLineChars = lineEnding;
+      }
+
       if (parameters.MediaType is { } mediaType) {
          _setMediaType.Invoke(settings, mediaType);
       }
